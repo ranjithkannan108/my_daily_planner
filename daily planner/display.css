@@ -1,0 +1,608 @@
+/* ═══════════════════════════════════════════════════
+   DISPLAY PAGE — PAPER PLANNER AESTHETIC
+   Clean Side-by-Side Spread (No Spiral)
+   ═══════════════════════════════════════════════════ */
+
+:root {
+  --paper: #fdfaf0;
+  --linen: #f9f7f2;
+  --ink: #2d2d2d;
+  --ink-light: #666666;
+  --line-color: #e5e1d8;
+
+  /* Pastel Accents */
+  --p-sky: #e0f2fe;
+  --p-rose: #fce7f3;
+  --p-lavender: #f5f3ff;
+  --p-sage: #ecfdf5;
+  --p-peach: #fff7ed;
+  --p-gold: #fefce8;
+  --p-mint: #f0fdf4;
+  --p-blue: #eff6ff;
+
+  --font-hand: 'Caveat', cursive;
+  --font-main: 'Outfit', sans-serif;
+  --font-hd: 'Playfair Display', serif;
+  --accent-soft: #fcfaf7;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--linen);
+  /* Use the linen color as the full background */
+  font-family: var(--font-main);
+  color: var(--ink);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  /* Remove body padding */
+}
+
+/* ── CONTROLS (Header Bar) ── */
+.d-controls {
+  width: 100%;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 40px;
+  background: white;
+  border-bottom: 1px solid #eee;
+  z-index: 100;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.02);
+}
+
+.d-controls-left {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.d-btn-icon {
+  text-decoration: none;
+  font-size: 1.2rem;
+  color: #333;
+  font-weight: 700;
+  border: 1px solid #ddd;
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: all 0.2s;
+}
+
+.d-btn-icon:hover {
+  background: #f0f0f0;
+  transform: scale(1.05);
+}
+
+.d-date-picker {
+  border: 1px solid #ccc;
+  border-radius: 60px;
+  padding: 6px 15px;
+  font-family: var(--font-main);
+  font-size: 0.85rem;
+}
+
+.d-btn-print {
+  background: #222;
+  color: #fff;
+  border: none;
+  padding: 8px 20px;
+  border-radius: 60px;
+  cursor: pointer;
+  font-family: var(--font-main);
+  font-weight: 600;
+  transition: all 0.2s;
+}
+
+.d-btn-print:hover {
+  background: #444;
+}
+
+#display-date-label {
+  font-weight: 500;
+  font-size: 0.9rem;
+  color: #666;
+}
+
+/* ── PLANNER BOOK STRUCTURE ── */
+.planner-book {
+  display: flex;
+  background: var(--paper);
+  width: 100%;
+  /* Occupy full width */
+  min-height: calc(100vh - 60px);
+  /* Fill remaining height */
+  position: relative;
+  border-radius: 0;
+  /* Remove border radius for full-screen feel */
+  flex: 1;
+  box-shadow: 0 0 50px rgba(0, 0, 0, 0.05);
+}
+
+/* Subtle center fold shadow */
+.planner-book::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 40px;
+  height: 100%;
+  background: linear-gradient(to right, rgba(0, 0, 0, 0.05), rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.05));
+  pointer-events: none;
+}
+
+.planner-page {
+  flex: 1;
+  padding: 40px 60px;
+  /* Increased padding for full-screen */
+  position: relative;
+  overflow-y: auto;
+  /* Allow individual page scrolling if content overflows */
+}
+
+.page-content {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.left-page {
+  border-right: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+/* ── TYPOGRAPHY & SECTIONS ── */
+.planner-title {
+  font-family: var(--font-hd);
+  font-size: 2.8rem;
+  font-weight: 900;
+  margin-bottom: 20px;
+  color: var(--ink);
+}
+
+.date-box {
+  border: 1px solid var(--ink);
+  padding: 8px 15px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 30px;
+}
+
+.date-label {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.date-value {
+  font-family: var(--font-hand);
+  font-size: 1.2rem;
+  color: #444;
+}
+
+.day-picker-mini {
+  display: flex;
+  gap: 5px;
+  margin-left: 15px;
+  border-left: 1px solid #ccc;
+  padding-left: 15px;
+}
+
+.day-picker-mini span {
+  font-size: 0.7rem;
+  color: #999;
+}
+
+.p-section {
+  margin-bottom: 25px;
+}
+
+.p-section-title {
+  font-family: var(--font-hd);
+  font-size: 1.1rem;
+  font-weight: 800;
+  border-bottom: 2px solid var(--line-color);
+  margin-bottom: 10px;
+  padding: 4px 10px;
+  display: block;
+}
+
+/* Sync Section Colors */
+#p-top-priorities .p-section-title {
+  background: var(--p-rose);
+}
+
+#p-appointments .p-section-title {
+  background: var(--p-lavender);
+}
+
+#p-personal-todo .p-section-title {
+  background: var(--p-lavender);
+}
+
+#p-office-todo .p-section-title {
+  background: var(--p-sage);
+}
+
+#p-life-balance .p-section-title-center {
+  background: var(--p-mint);
+  padding: 5px;
+}
+
+.p-section-title-center {
+  text-align: center;
+  font-family: var(--font-hd);
+  font-size: 1.1rem;
+  font-weight: 800;
+  margin-bottom: 15px;
+}
+
+/* ── LISTS (Handwritten Style) ── */
+.p-list {
+  list-style: none;
+  font-family: var(--font-hand);
+  font-size: 1.3rem;
+}
+
+.p-list li {
+  padding: 5px 0;
+  border-bottom: 1px dashed var(--line-color);
+  min-height: 35px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.p-list li.d-done {
+  text-decoration: line-through;
+  color: #888;
+}
+
+/* Checkbox variations */
+.p-list-numbered {
+  counter-reset: item;
+}
+
+.p-list-numbered li::before {
+  counter-increment: item;
+  content: counter(item);
+  width: 20px;
+  font-weight: bold;
+  font-family: var(--font-main);
+  font-size: 0.8rem;
+}
+
+.p-list-bullet li::before {
+  content: "•";
+  font-size: 1.5rem;
+  color: #777;
+  width: 15px;
+}
+
+.p-list-checkbox li::before {
+  content: "○";
+  font-size: 1.3rem;
+  color: #999;
+  width: 25px;
+}
+
+.p-list-checkbox li.d-done::before {
+  content: "✓";
+  color: #222;
+}
+
+/* ── LIFE BALANCE GRID ── */
+.balance-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: auto auto;
+  border: 1px solid #ccc;
+}
+
+.bal-box {
+  padding: 10px;
+  border: 0.5px solid #eee;
+  min-height: 120px;
+}
+
+.bal-box h3 {
+  font-size: 0.8rem;
+  color: #666;
+  margin-bottom: 5px;
+  font-weight: 600;
+}
+
+.bal-box ul {
+  list-style: none;
+  font-family: var(--font-hand);
+  font-size: 1rem;
+}
+
+.bal-box li {
+  padding: 2px 0;
+}
+
+.bal-box li.d-done {
+  text-decoration: line-through;
+  opacity: 0.6;
+}
+
+/* ── MEALS GRID DISPLAY ── */
+.meals-grid-display {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  border: 1px solid #ccc;
+  padding: 15px;
+}
+
+.meal-box-mini {
+  border-bottom: 1px solid #f0f0f0;
+  padding-bottom: 8px;
+}
+
+.meal-box-mini h4 {
+  font-family: var(--font-main);
+  font-size: 0.8rem;
+  color: #666;
+  margin-bottom: 5px;
+}
+
+.p-list-plain {
+  list-style: none;
+  font-family: var(--font-hand);
+  font-size: 1rem;
+}
+
+.p-list-plain li {
+  padding: 2px 0;
+}
+
+/* ── SCHEDULE GRID ── */
+.p-schedule-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  border: 1px solid #ccc;
+  padding: 15px;
+}
+
+.sched-col {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.sched-item {
+  display: flex;
+  gap: 10px;
+  font-size: 0.85rem;
+  border-bottom: 1px solid #f0f0f0;
+  padding: 4px 0;
+}
+
+.sched-time {
+  font-weight: 700;
+  width: 55px;
+  flex-shrink: 0;
+  color: #666;
+  font-family: var(--font-main);
+}
+
+.sched-text {
+  font-family: var(--font-hand);
+  font-size: 1rem;
+  flex: 1;
+}
+
+.sched-status {
+  width: 20px;
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+/* ── FLEX ROWS (Water, Notes, etc.) ── */
+.p-row-flex {
+  display: flex;
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.p-section-compact {
+  flex: 1;
+  min-width: 0;
+}
+
+.p-section-title-inline {
+  font-family: var(--font-hd);
+  font-size: 0.95rem;
+  font-weight: 800;
+  margin-bottom: 10px;
+  background: var(--accent-soft);
+  padding: 4px 10px;
+}
+
+#p-schedules .p-section-title-center {
+  background: var(--p-sky);
+  padding: 5px;
+}
+
+#p-meals-planner .p-section-title-center {
+  background: var(--p-peach);
+  padding: 5px;
+}
+
+#p-water .p-section-title-inline {
+  background: var(--p-sky);
+}
+
+#p-notes .p-section-title-inline {
+  background: var(--p-gold);
+}
+
+#p-expenses .p-section-title-inline {
+  background: var(--p-gold);
+}
+
+#p-comms .p-section-title-inline {
+  background: var(--p-lavender);
+}
+
+#p-tomorrow .p-section-title-inline {
+  background: var(--p-rose);
+}
+
+#p-rating .p-section-title-inline {
+  background: var(--p-blue);
+}
+
+/* Water Tracker */
+.p-water-row {
+  display: flex;
+  gap: 5px;
+  justify-content: space-around;
+}
+
+.p-glass {
+  font-size: 1.4rem;
+  opacity: 0.3;
+  transition: opacity 0.3s;
+}
+
+.p-glass.filled {
+  opacity: 1;
+}
+
+/* Notes Lined */
+.p-notes-lined {
+  font-family: var(--font-hand);
+  line-height: 1.8rem;
+  background-image: linear-gradient(#d1d5db 1px, transparent 1px);
+  background-size: 100% 1.8rem;
+  min-height: 150px;
+  padding-left: 5px;
+  font-size: 1.1rem;
+}
+
+/* Expense Table */
+.p-exp-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-hand);
+  font-size: 1.1rem;
+}
+
+.p-exp-table td {
+  padding: 4px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.p-exp-table tfoot td {
+  font-family: var(--font-main);
+  font-weight: 700;
+  border-top: 2px solid #ccc;
+  font-size: 0.9rem;
+}
+
+/* Communication */
+.p-comm-entry {
+  margin-bottom: 8px;
+  font-family: var(--font-hand);
+  font-size: 1rem;
+  border-bottom: 1px solid #f9f9f9;
+}
+
+.p-comm-entry strong {
+  font-family: var(--font-main);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  color: #777;
+  margin-right: 10px;
+}
+
+/* Rating */
+.p-rating-stars-area {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.rating-p-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.rating-p-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: #888;
+}
+
+.rating-p-stars {
+  display: flex;
+  gap: 2px;
+}
+
+.rating-p-star {
+  font-size: 1rem;
+  color: #ddd;
+}
+
+.rating-p-star.on {
+  color: #333;
+}
+
+/* ── PRINT ── */
+@media print {
+  body {
+    background: white;
+    padding: 0;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .planner-book {
+    width: 100%;
+    box-shadow: none;
+    min-height: auto;
+    height: auto;
+  }
+
+  .planner-page {
+    padding: 20px 30px;
+  }
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 1150px) {
+  .planner-book {
+    width: 95%;
+    max-width: 1100px;
+    flex-direction: column;
+  }
+
+  .left-page {
+    border-right: none;
+    border-bottom: 2px dashed #ccc;
+  }
+
+  .planner-book::after {
+    display: none;
+  }
+}

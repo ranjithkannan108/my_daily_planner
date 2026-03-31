@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Daily Planner — Plan your tasks, meals, water intake, expenses, and rate your day." />
+  <title>Daily Planner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;500;600;700&family=Caveat:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Top gold accent bar -->
+  <div class="top-accent-bar"></div>
+
+  <!-- ═══════════ HEADER ═══════════ -->
+  <header id="app-header">
+    <div class="header-left">
+      <span class="logo-icon">✦</span>
+      <h1 class="logo-text">Daily Planner</h1>
+      <span class="edition-badge">Premium</span>
+    </div>
+    <div class="header-center">
+      <span id="header-date" class="header-date"></span>
+      <input type="date" id="date-picker" class="date-picker" />
+    </div>
+    <div class="header-right">
+      <a href="display.html" class="header-btn" title="View display page">📄 Display</a>
+      <button id="btn-reset-day" class="header-btn" title="Reset all data for today">⟳ Reset Day</button>
+      <button id="btn-save" class="header-btn gold" title="Save to browser storage">💾 Save</button>
+    </div>
+  </header>
+
+  <!-- ═══════════ PROGRESS STRIP ═══════════ -->
+  <div id="progress-strip">
+    <div class="progress-item">
+      <span class="progress-label">Tasks</span>
+      <div class="progress-bar-track"><div id="prog-tasks" class="progress-bar-fill"></div></div>
+      <span id="prog-tasks-pct" class="progress-pct">0%</span>
+    </div>
+    <div class="progress-item">
+      <span class="progress-label">Water</span>
+      <div class="progress-bar-track"><div id="prog-water" class="progress-bar-fill water"></div></div>
+      <span id="prog-water-pct" class="progress-pct">0%</span>
+    </div>
+    <div class="progress-item">
+      <span class="progress-label">Rating</span>
+      <div class="progress-bar-track"><div id="prog-rating" class="progress-bar-fill"></div></div>
+      <span id="prog-rating-pct" class="progress-pct">0%</span>
+    </div>
+  </div>
+
+  <!-- ═══════════ DASHBOARD ═══════════ -->
+  <main id="dashboard">
+
+    <!-- 1 — 24-Hour Schedule -->
+    <section class="card card-wide" id="section-schedule">
+      <div class="card-header">
+        <h2><span class="card-icon">🕒</span> 24-Hour Schedule</h2>
+      </div>
+      <div class="card-body">
+        <div id="schedule-timeline" class="timeline"></div>
+      </div>
+    </section>
+
+    <!-- 2 — Top Priorities -->
+    <section class="card" id="section-priorities">
+      <div class="card-header">
+        <h2><span class="card-icon">⭐</span> Top Priorities</h2>
+        <button class="btn-add" data-section="priorities" title="Add Priority">＋</button>
+      </div>
+      <div class="card-body">
+        <ul id="list-priorities" class="task-list"></ul>
+      </div>
+    </section>
+
+    <!-- 3 — Appointments -->
+    <section class="card" id="section-appointments">
+      <div class="card-header">
+        <h2><span class="card-icon">📅</span> Appointments</h2>
+        <button class="btn-add" data-section="appointments" title="Add Appointment">＋</button>
+      </div>
+      <div class="card-body">
+        <ul id="list-appointments" class="task-list"></ul>
+      </div>
+    </section>
+
+    <!-- 4 — Personal To-Do -->
+    <section class="card" id="section-personal">
+      <div class="card-header">
+        <h2><span class="card-icon">📋</span> Personal To-Do</h2>
+        <button class="btn-add" data-section="personal" title="Add Task">＋</button>
+      </div>
+      <div class="card-body">
+        <ul id="list-personal" class="task-list"></ul>
+      </div>
+    </section>
+
+    <!-- 5 — Office To-Do -->
+    <section class="card" id="section-office">
+      <div class="card-header">
+        <h2><span class="card-icon">🏢</span> Office To-Do</h2>
+        <button class="btn-add" data-section="office" title="Add Task">＋</button>
+      </div>
+      <div class="card-body">
+        <ul id="list-office" class="task-list"></ul>
+      </div>
+    </section>
+
+    <!-- 6 — Meals Planner -->
+    <section class="card card-wide" id="section-meals">
+      <div class="card-header">
+        <h2><span class="card-icon">🍽️</span> Meals Planner</h2>
+      </div>
+      <div class="card-body meals-grid">
+        <div class="meal-card">
+          <h3>🌅 Breakfast</h3>
+          <ul id="list-meal-breakfast" class="task-list"></ul>
+          <button class="btn-add-sm" data-section="meal-breakfast">＋ Add Item</button>
+        </div>
+        <div class="meal-card">
+          <h3>☀️ Lunch</h3>
+          <ul id="list-meal-lunch" class="task-list"></ul>
+          <button class="btn-add-sm" data-section="meal-lunch">＋ Add Item</button>
+        </div>
+        <div class="meal-card">
+          <h3>🌙 Dinner</h3>
+          <ul id="list-meal-dinner" class="task-list"></ul>
+          <button class="btn-add-sm" data-section="meal-dinner">＋ Add Item</button>
+        </div>
+        <div class="meal-card">
+          <h3>🍿 Snacks</h3>
+          <ul id="list-meal-snacks" class="task-list"></ul>
+          <button class="btn-add-sm" data-section="meal-snacks">＋ Add Item</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7 — Life Balance -->
+    <section class="card card-wide" id="section-balance">
+      <div class="card-header">
+        <h2><span class="card-icon">⚖️</span> Life Balance</h2>
+      </div>
+      <div class="card-body balance-grid">
+        <div class="balance-card">
+          <h3>💪 Health &amp; Fitness</h3>
+          <ul id="list-bal-health" class="task-list"></ul>
+          <button class="btn-add-sm" data-section="bal-health">＋ Add</button>
+        </div>
+        <div class="balance-card">
+          <h3>👨‍👩‍👧‍👦 Family &amp; Friends</h3>
+          <ul id="list-bal-family" class="task-list"></ul>
+          <button class="btn-add-sm" data-section="bal-family">＋ Add</button>
+        </div>
+        <div class="balance-card">
+          <h3>🎨 Fun &amp; Creativity</h3>
+          <ul id="list-bal-fun" class="task-list"></ul>
+          <button class="btn-add-sm" data-section="bal-fun">＋ Add</button>
+        </div>
+        <div class="balance-card">
+          <h3>🧘 Spiritual</h3>
+          <ul id="list-bal-spiritual" class="task-list"></ul>
+          <button class="btn-add-sm" data-section="bal-spiritual">＋ Add</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8 — Water Tracker -->
+    <section class="card" id="section-water">
+      <div class="card-header">
+        <h2><span class="card-icon">💧</span> Water Tracker</h2>
+        <button id="btn-water-reset" class="btn-sm-action" title="Reset">⟳</button>
+      </div>
+      <div class="card-body water-body">
+        <div id="water-glasses" class="water-glasses"></div>
+        <div class="water-status">
+          <div id="water-progress-ring" class="water-ring">
+            <svg viewBox="0 0 100 100">
+              <circle cx="50" cy="50" r="42" class="ring-bg"></circle>
+              <circle cx="50" cy="50" r="42" class="ring-fill" id="water-ring-fill"></circle>
+            </svg>
+            <span id="water-count" class="water-count">0/8</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9 — Notes -->
+    <section class="card" id="section-notes">
+      <div class="card-header">
+        <h2><span class="card-icon">📝</span> Notes</h2>
+        <button class="btn-add" data-section="notes" title="Add Note">＋</button>
+      </div>
+      <div class="card-body">
+        <ul id="list-notes" class="task-list notes-list"></ul>
+      </div>
+    </section>
+
+    <!-- 10 — Communication -->
+    <section class="card" id="section-comms">
+      <div class="card-header">
+        <h2><span class="card-icon">📞</span> Communication</h2>
+        <button class="btn-add" data-section="comms" title="Add Entry">＋</button>
+      </div>
+      <div class="card-body">
+        <div class="comm-tabs">
+          <button class="comm-tab active" data-comm-tab="calls">📞 Calls</button>
+          <button class="comm-tab" data-comm-tab="emails">📧 Emails</button>
+          <button class="comm-tab" data-comm-tab="texts">💬 Texts</button>
+        </div>
+        <ul id="list-comms" class="task-list"></ul>
+      </div>
+    </section>
+
+    <!-- 11 — Notes for Tomorrow -->
+    <section class="card" id="section-tomorrow">
+      <div class="card-header">
+        <h2><span class="card-icon">🔮</span> Notes for Tomorrow</h2>
+        <button class="btn-add" data-section="tomorrow" title="Add Note">＋</button>
+      </div>
+      <div class="card-body">
+        <ul id="list-tomorrow" class="task-list"></ul>
+      </div>
+    </section>
+
+    <!-- 12 — Expense Tracker -->
+    <section class="card" id="section-expenses">
+      <div class="card-header">
+        <h2><span class="card-icon">💰</span> Expense Tracker</h2>
+        <button class="btn-add" data-section="expenses" title="Add Expense">＋</button>
+      </div>
+      <div class="card-body">
+        <table id="expense-table" class="expense-table">
+          <thead>
+            <tr><th>Name</th><th>Amount (₹)</th><th>Actions</th></tr>
+          </thead>
+          <tbody id="expense-tbody"></tbody>
+          <tfoot>
+            <tr><td><strong>Total</strong></td><td id="expense-total"><strong>₹0</strong></td><td></td></tr>
+          </tfoot>
+        </table>
+      </div>
+    </section>
+
+    <!-- 13 — Rate Your Day -->
+    <section class="card" id="section-rating">
+      <div class="card-header">
+        <h2><span class="card-icon">📊</span> Rate Your Day</h2>
+        <button id="btn-rating-reset" class="btn-sm-action" title="Reset Ratings">⟳</button>
+      </div>
+      <div class="card-body rating-body">
+        <div class="rating-category">
+          <span class="rating-label">Productivity</span>
+          <div class="rating-stars" data-cat="productivity"></div>
+        </div>
+        <div class="rating-category">
+          <span class="rating-label">Mood</span>
+          <div class="rating-stars" data-cat="mood"></div>
+        </div>
+        <div class="rating-category">
+          <span class="rating-label">Health</span>
+          <div class="rating-stars" data-cat="health"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ═══════════ MODAL ═══════════ -->
+  <div id="modal-overlay" class="modal-overlay hidden">
+    <div class="modal" id="modal-box">
+      <div class="modal-header">
+        <h3 id="modal-title">Add Item</h3>
+        <button id="modal-close" class="modal-close">&times;</button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+      <div class="modal-footer">
+        <button id="modal-cancel" class="modal-btn cancel">Cancel</button>
+        <button id="modal-confirm" class="modal-btn confirm">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════ TOAST ═══════════ -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- ═══════════ FOOTER ═══════════ -->
+  <footer id="app-footer">
+    <div class="footer-content">
+      <span class="footer-logo">✦</span>
+      <p>Daily Planner Premium &copy; 2026</p>
+      <p class="footer-sub">Plan · Focus · Achieve</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

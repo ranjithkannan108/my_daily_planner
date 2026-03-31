@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Daily Planner — Your day in a beautiful paper spread." />
+  <title>Daily Planner — Display</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;500;600;700&family=Caveat:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="display.css" />
+</head>
+<body>
+
+  <!-- Top Controls (Floating/Hidden on print) -->
+  <header class="d-controls no-print">
+    <div class="d-controls-left">
+      <a href="index.html" class="d-btn-icon" title="Go back to Edit">✎</a>
+      <span id="display-date-label"></span>
+    </div>
+    <div class="d-controls-right">
+      <input type="date" id="display-date-picker" class="d-date-picker" />
+      <button id="btn-print" class="d-btn-print">🖨 Print Spread</button>
+    </div>
+  </header>
+
+  <!-- PLANNER BOOK SPREAD -->
+  <div class="planner-book">
+    
+    <!-- LEFT PAGE -->
+    <div class="planner-page left-page">
+      <div class="page-content">
+        
+        <div class="page-header">
+          <h1 class="planner-title">Daily Planner</h1>
+          <div class="date-box">
+            <span class="date-label">Date:</span>
+            <span id="display-date" class="date-value"></span>
+            <div class="day-picker-mini">
+              <span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section: Top Priorities -->
+        <section class="p-section" id="p-top-priorities">
+          <h2 class="p-section-title">Top Priorities</h2>
+          <ul id="d-list-priorities" class="p-list p-list-numbered"></ul>
+        </section>
+
+        <!-- Section: Appointments -->
+        <section class="p-section" id="p-appointments">
+          <h2 class="p-section-title">Appointments</h2>
+          <ul id="d-list-appointments" class="p-list p-list-bullet"></ul>
+        </section>
+
+        <!-- Section: Personal To-Do List -->
+        <section class="p-section" id="p-personal-todo">
+          <h2 class="p-section-title">Personal To-Do List</h2>
+          <ul id="d-list-personal" class="p-list p-list-checkbox"></ul>
+        </section>
+        
+        <!-- Section: Office To-Do List (NEW) -->
+        <section class="p-section" id="p-office-todo">
+          <h2 class="p-section-title">Office To-Do List</h2>
+          <ul id="d-list-office" class="p-list p-list-checkbox"></ul>
+        </section>
+
+        <!-- Section: Life Balance -->
+        <section class="p-section" id="p-life-balance">
+          <h2 class="p-section-title-center">Life Balance To Do List</h2>
+          <div class="balance-grid">
+            <div class="bal-box">
+              <h3>Health &amp; Fitness</h3>
+              <ul id="d-list-bal-health"></ul>
+            </div>
+            <div class="bal-box">
+              <h3>Family &amp; Friends</h3>
+              <ul id="d-list-bal-family"></ul>
+            </div>
+            <div class="bal-box">
+              <h3>Fun &amp; Creation</h3>
+              <ul id="d-list-bal-fun"></ul>
+            </div>
+            <div class="bal-box">
+              <h3>Spiritual</h3>
+              <ul id="d-list-bal-spiritual"></ul>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </div>
+
+    <!-- RIGHT PAGE -->
+    <div class="planner-page right-page">
+      <div class="page-content">
+
+        <!-- Section: Daily Schedules -->
+        <section class="p-section" id="p-schedules">
+          <h2 class="p-section-title-center">Daily Schedules</h2>
+          <div id="d-schedule-body" class="p-schedule-grid"></div>
+        </section>
+
+        <!-- Section: Meals Planner (NEW) -->
+        <section class="p-section" id="p-meals-planner">
+          <h2 class="p-section-title-center">Meals Planner</h2>
+          <div class="meals-grid-display">
+            <div class="meal-box-mini"><h4>🌅 Breakfast</h4><ul id="d-list-meal-breakfast" class="p-list-plain"></ul></div>
+            <div class="meal-box-mini"><h4>☀️ Lunch</h4><ul id="d-list-meal-lunch" class="p-list-plain"></ul></div>
+            <div class="meal-box-mini"><h4>🌙 Dinner</h4><ul id="d-list-meal-dinner" class="p-list-plain"></ul></div>
+            <div class="meal-box-mini"><h4>🍿 Snacks</h4><ul id="d-list-meal-snacks" class="p-list-plain"></ul></div>
+          </div>
+        </section>
+
+        <div class="p-row-flex">
+          <!-- Section: Water Tracker -->
+          <section class="p-section-compact" id="p-water">
+            <h2 class="p-section-title-inline">Water Tracker</h2>
+            <div id="d-water-glasses" class="p-water-row"></div>
+          </section>
+
+          <!-- Section: Notes/Stuff -->
+          <section class="p-section-compact" id="p-notes">
+            <h2 class="p-section-title-inline">Notes/Stuff</h2>
+            <div id="d-list-notes" class="p-notes-lined"></div>
+          </section>
+        </div>
+
+        <div class="p-row-flex">
+          <!-- Section: Expense Tracker -->
+          <section class="p-section-compact" id="p-expenses">
+            <h2 class="p-section-title-inline">Expense Tracker</h2>
+            <table class="p-exp-table">
+              <tbody id="d-expense-tbody"></tbody>
+              <tfoot>
+                <tr><td>Total</td><td id="d-expense-total">₹0</td></tr>
+              </tfoot>
+            </table>
+          </section>
+
+          <!-- Section: Calls/Email/Text -->
+          <section class="p-section-compact" id="p-comms">
+            <h2 class="p-section-title-inline">Calls/Email/Text</h2>
+            <div class="p-comm-entry"><strong>Call :</strong> <span id="d-comm-calls"></span></div>
+            <div class="p-comm-entry"><strong>Email :</strong> <span id="d-comm-emails"></span></div>
+            <div class="p-comm-entry"><strong>Text :</strong> <span id="d-comm-texts"></span></div>
+          </section>
+        </div>
+
+        <div class="p-row-flex">
+          <!-- Section: Notes for Tomorrow -->
+          <section class="p-section-compact" id="p-tomorrow">
+            <h2 class="p-section-title-inline">Notes for Tomorrow</h2>
+            <ul id="d-list-tomorrow" class="p-list-plain"></ul>
+          </section>
+
+          <!-- Section: Rate Your Day -->
+          <section class="p-section-compact" id="p-rating">
+            <h2 class="p-section-title-inline">Rate Your Day</h2>
+            <div id="d-rating-body" class="p-rating-stars-area"></div>
+          </section>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+  <script src="display.js"></script>
+</body>
+</html>
